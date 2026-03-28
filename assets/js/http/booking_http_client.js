@@ -33,6 +33,7 @@ App.Http.Booking = (function () {
     let processingUnavailableDates = false;
     let searchedMonthStart;
     let searchedMonthCounter = 0;
+    let pendingHoursRequest = null;
 
     /**
      * Get Available Hours
@@ -43,7 +44,9 @@ App.Http.Booking = (function () {
      * @param {String} selectedDate The selected date of the available hours we need.
      */
     function getAvailableHours(selectedDate) {
-        $availableHours.empty();
+        if (pendingHoursRequest) {
+            pendingHoursRequest.abort();
+        }
 
         // Find the selected service duration (it is going to be send within the "data" object).
         const serviceId = $selectService.val();
@@ -75,7 +78,8 @@ App.Http.Booking = (function () {
             appointment_id: appointmentId,
         };
 
-        $.post(url, data).done((response) => {
+        pendingHoursRequest = $.post(url, data).done((response) => {
+            pendingHoursRequest = null;
             $availableHours.empty();
 
             // The response contains the available hours for the selected provider and service. Fill the available
@@ -101,17 +105,10 @@ App.Http.Booking = (function () {
                 }
 
                 const providerTimezone = provider.timezone;
-                const selectedTimezone = $('#select-timezone').val();
                 const timeFormat = vars('time_format') === 'regular' ? 'h:mm a' : 'HH:mm';
 
                 response.forEach((availableHour) => {
-                    const availableHourMoment = moment
-                        .tz(selectedDate + ' ' + availableHour + ':00', providerTimezone)
-                        .tz(selectedTimezone);
-
-                    if (availableHourMoment.format('YYYY-MM-DD') !== selectedDate) {
-                        return; // Due to the selected timezone the available hour belongs to another date.
-                    }
+                    const availableHourMoment = moment.tz(selectedDate + ' ' + availableHour + ':00', providerTimezone);
 
                     $availableHours.append(
                         $('<button/>', {

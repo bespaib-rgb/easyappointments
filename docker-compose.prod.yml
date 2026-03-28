@@ -1,0 +1,36 @@
+services:
+  php-fpm:
+    build: docker/php-fpm
+    working_dir: /var/www/html
+    restart: unless-stopped
+    volumes:
+      - '.:/var/www/html'
+      - './docker/php-fpm/php-ini-overrides.ini:/usr/local/etc/php/conf.d/99-overrides.ini'
+    depends_on:
+      - mysql
+
+  nginx:
+    image: 'nginx:1.23.3-alpine'
+    working_dir: /var/www/html
+    restart: unless-stopped
+    volumes:
+      - '.:/var/www/html'
+      - './docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf'
+    ports:
+      - '80:80'
+    depends_on:
+      - php-fpm
+
+  mysql:
+    image: 'mysql:8.0'
+    restart: unless-stopped
+    volumes:
+      - mysql_data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=eaR00t!Str0ng2026
+      - MYSQL_DATABASE=easyappointments
+      - MYSQL_USER=easyappointments
+      - MYSQL_PASSWORD=eaP@ssw0rd!2026
+
+volumes:
+  mysql_data:

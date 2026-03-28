@@ -22,6 +22,7 @@ window.App.Layouts.Booking = (function () {
      */
     function initialize() {
         App.Utils.Lang.enableLanguageSelection($selectLanguage);
+        App.Utils.Lang.restoreLanguageFromStorage();
     }
 
     document.addEventListener('DOMContentLoaded', initialize);

@@ -10,8 +10,7 @@
 <nav id="header" class="navbar navbar-expand-md navbar-dark">
     <div id="header-logo" class="navbar-brand">
         <img src="<?= base_url('assets/img/logo.png') ?>" alt="logo">
-        <h6>EASY!APPOINTMENTS</h6>
-        <small>Online Appointment Scheduler</small>
+        <h6><?= setting('company_name', '') ?></h6>
     </div>
 
     <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#header-menu">
@@ -101,6 +100,12 @@
                     <?php endif; ?>
 
                     <?php slot('after_settings_dropdown_item'); ?>
+
+                    <?php if (can('view', PRIV_SYSTEM_SETTINGS)): ?>
+                        <a class="dropdown-item" href="<?= site_url('translation_editor') ?>">
+                            <?= lang('translations') ?>
+                        </a>
+                    <?php endif; ?>
 
                     <a class="dropdown-item" href="<?= site_url('account') ?>">
                         <?= lang('account') ?>

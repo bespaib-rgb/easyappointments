@@ -60,11 +60,12 @@ window.App.Utils.Lang = (function () {
         });
 
         $(document).on('click', 'li.language', (event) => {
-            // Change language with HTTP request and refresh page.
-
             const language = $(event.target).data('language');
 
-            App.Http.Localization.changeLanguage(language).done(() => document.location.reload());
+            App.Http.Localization.changeLanguage(language).done(() => {
+                localStorage.setItem('ea_language', language);
+                document.location.reload();
+            });
         });
 
         $(document).on('click', () => {
@@ -72,7 +73,16 @@ window.App.Utils.Lang = (function () {
         });
     }
 
+    function restoreLanguageFromStorage() {
+        const storedLanguage = localStorage.getItem('ea_language');
+
+        if (storedLanguage && storedLanguage !== vars('language')) {
+            App.Http.Localization.changeLanguage(storedLanguage).done(() => document.location.reload());
+        }
+    }
+
     return {
         enableLanguageSelection,
+        restoreLanguageFromStorage,
     };
 })();

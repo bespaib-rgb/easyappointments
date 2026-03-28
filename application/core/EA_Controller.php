@@ -53,6 +53,7 @@
  * @property Users_model $users_model
  * @property Webhooks_model $webhooks_model
  * @property Blocked_periods_model $blocked_periods_model
+ * @property Translation_overrides_model $translation_overrides_model
  *
  * @property Accounts $accounts
  * @property Api $api
@@ -122,6 +123,16 @@ class EA_Controller extends CI_Controller
         }
 
         $this->lang->load('translations');
+
+        $this->load->model('translation_overrides_model');
+        $current_language = config('language');
+
+        if ($this->db->table_exists('translation_overrides')) {
+            $overrides = $this->translation_overrides_model->get_overrides($current_language);
+            foreach ($overrides as $key => $value) {
+                $this->lang->language[$key] = $value;
+            }
+        }
     }
 
     /**

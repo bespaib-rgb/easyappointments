@@ -96,6 +96,7 @@ window.App.Layouts.Backend = (function () {
         tippy('[data-tippy-content]');
 
         App.Utils.Lang.enableLanguageSelection($selectLanguage);
+        App.Utils.Lang.restoreLanguageFromStorage();
     }
 
     document.addEventListener('DOMContentLoaded', initialize);

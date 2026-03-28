@@ -67,10 +67,24 @@
 
             <div class="mb-3">
                 <label class="form-label" for="name">
-                    <?= lang('name') ?>
+                    <?= lang('name') ?> (EN)
                     <span class="text-danger" hidden>*</span>
                 </label>
                 <input id="name" class="form-control required" maxlength="128" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="name-ru">
+                    <?= lang('name') ?> (RU)
+                </label>
+                <input id="name-ru" class="form-control" maxlength="128" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="name-kk">
+                    <?= lang('name') ?> (KK)
+                </label>
+                <input id="name-kk" class="form-control" maxlength="128" disabled>
             </div>
 
             <div class="mb-3">

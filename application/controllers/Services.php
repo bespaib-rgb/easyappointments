@@ -23,6 +23,8 @@ class Services extends EA_Controller
     public array $allowed_service_fields = [
         'id',
         'name',
+        'name_ru',
+        'name_kk',
         'duration',
         'price',
         'currency',

@@ -31,6 +31,17 @@
                             }
                         }
 
+                        $current_lang = config('language');
+
+                        // Resolve the localized service name based on the active language.
+                        $resolve_service_name = function ($service) use ($current_lang) {
+                            return match ($current_lang) {
+                                'russian' => !empty($service['name_ru']) ? $service['name_ru'] : $service['name'],
+                                'kazakh' => !empty($service['name_kk']) ? $service['name_kk'] : $service['name'],
+                                default => $service['name'],
+                            };
+                        };
+
                         if ($has_category) {
                             $grouped_services = [];
 
@@ -44,8 +55,6 @@
                                 }
                             }
 
-                            // We need the uncategorized services at the end of the list, so we will use another
-                            // iteration only for the uncategorized services.
                             $grouped_services['uncategorized'] = [];
                             foreach ($available_services as $service) {
                                 if ($service['service_category_id'] == null) {
@@ -63,7 +72,7 @@
                                         echo '<option value="' .
                                             $service['id'] .
                                             '">' .
-                                            e($service['name']) .
+                                            e($resolve_service_name($service)) .
                                             '</option>';
                                     }
                                     echo '</optgroup>';
@@ -71,7 +80,7 @@
                             }
                         } else {
                             foreach ($available_services as $service) {
-                                echo '<option value="' . $service['id'] . '">' . e($service['name']) . '</option>';
+                                echo '<option value="' . $service['id'] . '">' . e($resolve_service_name($service)) . '</option>';
                             }
                         }
                         ?>

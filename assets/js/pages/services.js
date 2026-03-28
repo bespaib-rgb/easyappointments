@@ -18,6 +18,8 @@ App.Pages.Services = (function () {
     const $services = $('#services');
     const $id = $('#id');
     const $name = $('#name');
+    const $nameRu = $('#name-ru');
+    const $nameKk = $('#name-kk');
     const $duration = $('#duration');
     const $price = $('#price');
     const $currency = $('#currency');
@@ -104,6 +106,8 @@ App.Pages.Services = (function () {
 
             // Default values
             $name.val('Service');
+            $nameRu.val('');
+            $nameKk.val('');
             $duration.val('30');
             $price.val('0');
             $currency.val('');
@@ -133,6 +137,8 @@ App.Pages.Services = (function () {
         $services.on('click', '#save-service', () => {
             const service = {
                 name: $name.val(),
+                name_ru: $nameRu.val(),
+                name_kk: $nameKk.val(),
                 duration: $duration.val(),
                 price: $price.val(),
                 currency: $currency.val(),
@@ -290,6 +296,8 @@ App.Pages.Services = (function () {
     function display(service) {
         $id.val(service.id);
         $name.val(service.name);
+        $nameRu.val(service.name_ru);
+        $nameKk.val(service.name_kk);
         $duration.val(service.duration);
         $price.val(service.price);
         $currency.val(service.currency);
